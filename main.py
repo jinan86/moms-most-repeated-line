@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
-"""Your Mom's Most Repeated Line - make.fun entry.
+"""Entry: one line my mom repeats every afternoon before maghrib.
 
-Writes one line to /output/entry.txt: the sentence my mom has repeated
-ten thousand times, word for word the way she says it, every single
-afternoon before maghrib.
+Writes the line verbatim to /output/entry.txt. Stdlib only, no network.
 """
 
-import os
+LINE = "Pulang sebelum magrib, ya. Jangan sampai Ibu jemput pakai sendal jepit."
 
-ENTRY = "Pulang sebelum magrib, ya. Jangan sampai Ibu jemput pakai sendal jepit."
+OUT_DIR = "/output"
+OUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+def validate(text: str) -> None:
+    """Gate: entry must be 1-200 characters, not whitespace only."""
+    if not 1 <= len(text) <= 200:
+        raise ValueError(f"entry length {len(text)} outside 1-200 characters")
+    if not text.strip():
+        raise ValueError("entry must not be whitespace only")
+
+
+def write_entry() -> None:
+    import os
+
+    validate(LINE)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8", newline="") as handle:
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
